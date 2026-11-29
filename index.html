@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="按工号、订单号等匹配两份 Excel，在浏览器本地补信息、找差异。">
+  <title>Excel 对一对</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <div>
+        <h1>Excel 对一对</h1>
+        <p>用工号、订单号等匹配两份表。</p>
+      </div>
+      <p class="local-note">文件仅在本机处理</p>
+    </header>
+
+    <section class="stage" aria-labelledby="files-heading">
+      <h2 id="files-heading">放入两份表</h2>
+      <div class="options" role="group" aria-label="对比方式">
+        <button type="button" id="mode-fill" aria-pressed="true">从另一张表补信息</button>
+        <button type="button" id="mode-diff" aria-pressed="false">找两张表的差异</button>
+      </div>
+      <div class="pair">
+        <div class="file-card">
+          <label id="role-left" for="file-left">A · 要补信息的表</label>
+          <input id="file-left" type="file" accept=".xlsx">
+        </div>
+        <div class="file-card">
+          <label id="role-right" for="file-right">B · 提供信息的表</label>
+          <input id="file-right" type="file" accept=".xlsx">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="example" class="primary">用示例试一下</button>
+        <p class="muted">支持选择或拖入 .xlsx 文件</p>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section id="setup" class="stage" aria-labelledby="setup-heading" hidden>
+      <h2 id="setup-heading">两份表用哪两列对上？</h2>
+      <div class="pair">
+        <fieldset>
+          <legend>A 表</legend>
+          <label for="sheet-left">工作表</label>
+          <select id="sheet-left"></select>
+          <label for="key-left">匹配列</label>
+          <select id="key-left"></select>
+          <p id="values-left" class="muted"></p>
+          <details>
+            <summary>表头不在第一行</summary>
+            <label for="header-left">表头行号</label>
+            <input id="header-left" type="number" min="1" step="1" value="1">
+          </details>
+        </fieldset>
+        <fieldset>
+          <legend>B 表</legend>
+          <label for="sheet-right">工作表</label>
+          <select id="sheet-right"></select>
+          <label for="key-right">匹配列</label>
+          <select id="key-right"></select>
+          <p id="values-right" class="muted"></p>
+          <details>
+            <summary>表头不在第一行</summary>
+            <label for="header-right">表头行号</label>
+            <input id="header-right" type="number" min="1" step="1" value="1">
+          </details>
+        </fieldset>
+      </div>
+      <div id="return-fields"></div>
+      <p id="match-preview" class="preview" role="status"></p>
+      <div class="actions">
+        <button type="button" id="compare" class="primary">看匹配结果</button>
+      </div>
+    </section>
+
+    <section id="results" class="stage" aria-labelledby="results-heading" hidden>
+      <div class="result-heading">
+        <h2 id="results-heading">匹配结果</h2>
+        <button type="button" id="export" class="primary">导出 Excel</button>
+      </div>
+      <p id="counts" class="counts" role="status"></p>
+      <div class="options" role="group" aria-label="结果筛选">
+        <button type="button" id="filter-all" aria-pressed="true">查看全部</button>
+        <button type="button" id="filter-review" aria-pressed="false">只看待核对</button>
+      </div>
+      <p id="result-caption" class="muted"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="结果明细">
+        <table id="result-table" aria-describedby="result-caption"></table>
+      </div>
+    </section>
+  </main>
+  <script src="vendor/xlsx.mini.min.js"></script>
+  <script src="excel.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
