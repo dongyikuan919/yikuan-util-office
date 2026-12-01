@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="粘贴应交和已交两列 Excel 名单，找出还没交的人。">
+  <title>收齐没</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="collect-tool">
+    <nav data-online aria-label="办公工具">
+      <a href="./">Excel 对一对</a>
+      <a href="collect.html" aria-current="page">收齐没</a>
+    </nav>
+
+    <header class="page-heading">
+      <div>
+        <h1>收齐没</h1>
+        <p>核对两份名单，找出谁还没交。</p>
+      </div>
+      <p class="local-note">名单仅在本机处理</p>
+    </header>
+
+    <section class="stage" aria-labelledby="lists-heading">
+      <h2 id="lists-heading">粘贴两列名单</h2>
+      <p id="list-hint" class="muted collect-hint">从 Excel 各复制一列，一行一个值。有同名人员时，请用工号或邮箱。</p>
+      <div class="pair">
+        <div class="file-card">
+          <label for="expected-list">应交名单</label>
+          <textarea id="expected-list" rows="6" aria-describedby="list-hint" spellcheck="false"></textarea>
+          <label class="inline-check"><input id="expected-header" type="checkbox"> 第一行是表头</label>
+        </div>
+        <div class="file-card">
+          <label for="received-list">已交名单</label>
+          <textarea id="received-list" rows="6" aria-describedby="list-hint" spellcheck="false"></textarea>
+          <label class="inline-check"><input id="received-header" type="checkbox"> 第一行是表头</label>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="check" type="button" class="primary">核对名单</button>
+        <button id="example" type="button">用示例试一下</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section id="results" class="stage" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">核对结果</h2>
+      <p id="counts" class="counts" role="status"></p>
+      <div class="result-heading copy-heading">
+        <label for="missing-list">待催名单</label>
+        <button id="copy" type="button" class="primary">复制待催名单</button>
+      </div>
+      <textarea id="missing-list" rows="4" readonly spellcheck="false"></textarea>
+      <div id="audit"></div>
+    </section>
+  </main>
+  <script src="collect-engine.js"></script>
+  <script src="collect.js"></script>
+</body>
+</html>
