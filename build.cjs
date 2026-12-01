@@ -29,3 +29,5 @@ standalone("index.html", "yikuan-util-office-excel.html",
   ["vendor/xlsx.mini.min.js", "excel.js", "engine.js", "app.js"], primaryLicense + sheetLicense);
 standalone("collect.html", "yikuan-util-office-collect.html",
   ["collect-engine.js", "collect.js"], primaryLicense);
+standalone("intake.html", "yikuan-util-office-intake.html",
+  ["vendor/xlsx.mini.min.js", "excel.js", "intake-engine.js", "intake.js"], primaryLicense + sheetLicense);

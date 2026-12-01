@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="用一份模板检查多份 Excel 回收表，合并通过的表格，单独导出问题。">
+  <title>合表先体检</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="intake-tool">
+    <nav data-online aria-label="办公工具">
+      <a href="tools.html">工具目录</a>
+      <a href="./">Excel 对一对</a>
+      <a href="collect.html">收齐没</a>
+      <a href="intake.html" aria-current="page">合表先体检</a>
+    </nav>
+
+    <header class="page-heading intake-hero">
+      <div>
+        <h1>合表先体检</h1>
+        <p>用一份模板检查多份回收表。合并通过的表格，单独列出要退改的问题。</p>
+      </div>
+      <p class="local-note">文件仅在本机处理</p>
+    </header>
+
+    <section class="stage intake-workspace" aria-labelledby="intake-files-heading">
+      <div class="intake-section-heading">
+        <h2 id="intake-files-heading">准备文件</h2>
+        <button type="button" id="example">用示例试一下</button>
+      </div>
+      <div class="intake-drop-grid">
+        <section id="template-drop" class="intake-drop" aria-labelledby="template-heading">
+          <div class="intake-drop-heading">
+            <h3 id="template-heading">空白模板</h3>
+            <p class="muted">1 个文件</p>
+          </div>
+          <input type="file" id="template-file" class="intake-file-input" accept=".xlsx">
+          <label class="intake-drop-target" for="template-file">
+            <span class="sheet-mark" aria-hidden="true"></span>
+            <span><strong>选择模板</strong><span class="muted">或把 .xlsx 拖到这里</span></span>
+          </label>
+          <p id="template-name" class="intake-template-name muted" role="status">尚未选择模板</p>
+        </section>
+        <section id="response-drop" class="intake-drop" aria-labelledby="response-heading">
+          <div class="intake-drop-heading">
+            <h3 id="response-heading">已回收的表</h3>
+            <p class="muted">可以多选</p>
+          </div>
+          <input type="file" id="response-files" class="intake-file-input" accept=".xlsx" multiple>
+          <label class="intake-drop-target" for="response-files">
+            <span class="sheet-mark sheet-mark-stack" aria-hidden="true"></span>
+            <span><strong>选择回收表</strong><span class="muted">或把多个 .xlsx 拖到这里</span></span>
+          </label>
+          <div id="response-list"></div>
+        </section>
+      </div>
+
+      <section class="intake-rules" id="rules" aria-labelledby="rules-heading" hidden>
+        <h3 id="rules-heading">检查设置</h3>
+        <div class="intake-rule-grid" id="rule-fields">
+          <div>
+            <label for="key-column">要检查重复的编号</label>
+            <select id="key-column"></select>
+          </div>
+          <div>
+            <p id="date-columns-label" class="intake-label">需要检查的日期列</p>
+            <div id="date-columns" role="group" aria-labelledby="date-columns-label"></div>
+          </div>
+        </div>
+        <details>
+          <summary>调整表头行</summary>
+          <div class="intake-header-option">
+            <label for="header-row">表头行号</label>
+            <input type="number" id="header-row" min="1" step="1" aria-describedby="header-row-hint">
+            <p id="header-row-hint" class="muted">留空时，使用第一个有内容的行。</p>
+          </div>
+        </details>
+      </section>
+
+      <div class="intake-run">
+        <p class="muted" id="intake-ready">添加模板和回收表后即可检查。使用每份文件的第一张工作表。</p>
+        <button type="button" id="check" class="primary" disabled>开始检查</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section id="results" class="stage intake-results" aria-labelledby="results-title" hidden>
+      <div class="result-heading">
+        <h2 id="results-title" tabindex="-1">检查结果</h2>
+        <div class="intake-export">
+          <button type="button" id="export-issues">下载问题清单</button>
+          <button type="button" id="export-merged" class="primary">下载合并表</button>
+        </div>
+      </div>
+      <div id="counts" class="intake-stats" role="status" aria-live="polite"></div>
+      <div id="filters" class="options" role="group" aria-label="筛选检查结果">
+        <button type="button" id="filter-all" aria-pressed="true">全部</button>
+        <button type="button" id="filter-fix" aria-pressed="false">需修改</button>
+        <button type="button" id="filter-pass" aria-pressed="false">已通过</button>
+      </div>
+      <div id="result-list" class="intake-result-list"></div>
+    </section>
+  </main>
+  <script src="vendor/xlsx.mini.min.js"></script>
+  <script src="excel.js"></script>
+  <script src="intake-engine.js"></script>
+  <script src="intake.js"></script>
+</body>
+</html>
